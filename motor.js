@@ -328,12 +328,19 @@ JUEGO.duelo = async () => {
   $('marca').hidden = true; return si >= 5 ? no : null;
 };
 
+/* ---------- Compartir ---------- */
+const WEB = 'https://lbcommer.github.io/game-jubilado/';
+const waEnlace = texto => 'https://wa.me/?text=' + encodeURIComponent(texto);
+const textoJuego = () => `Los de la valla: han tapado la obra con una lona y alguien tiene que supervisarla. Juega gratis, sin instalar nada: ${WEB}`;
+const textoResultado = () => `Soy «${rango()}» en Los de la valla: ${E.tri} trienios y ${E.logros.length} de ${Object.keys(LOGRO).length} logros. ¿Y tú, cuánto aguantas mirando una obra? ${WEB}`;
+
 /* ---------- Final, portada y arranque ---------- */
 function final() {
   const L1 = Object.keys(LOGRO).length;
   return new Promise(ok => {
-    carta(`<h2>Fin (provisional)</h2><p>Eusebio volvió a la valla. El mirador se inaugurará en marzo.</p><p>Tu categoría:</p><div class="grande">${rango()}</div><ul><li><b>${E.tri} trienios</b>cotizados mirando, opinando y tocando fruta</li><li><b>${E.logros.length} de ${L1} logros</b>${E.logros.length === L1 ? 'Todos. Descansa, que te lo has ganado.' : 'Mira en la libreta cuáles te faltan.'}</li></ul><div class="fila"><button id="cy">Copiar resultado</button><button id="cx" class="p1">Seguir por el barrio</button></div>`);
-    $('cy').onclick = async () => { const s = `Soy «${rango()}» en Los de la valla: ${E.tri} trienios y ${E.logros.length} de ${L1} logros. ¿Y tú, cuánto aguantas mirando una obra?`; try { await navigator.clipboard.writeText(s); $('cy').textContent = 'Copiado'; } catch { $('cy').textContent = 'No se ha podido copiar'; } };
+    carta(`<h2>Fin (provisional)</h2><p>Eusebio volvió a la valla. El mirador se inaugurará en marzo.</p><p>Tu categoría:</p><div class="grande">${rango()}</div><ul><li><b>${E.tri} trienios</b>cotizados mirando, opinando y tocando fruta</li><li><b>${E.logros.length} de ${L1} logros</b>${E.logros.length === L1 ? 'Todos. Descansa, que te lo has ganado.' : 'Mira en la libreta cuáles te faltan.'}</li></ul><div class="fila"><a id="waFinal" class="wa" target="_blank" rel="noopener">${$('waPortada').querySelector('svg').outerHTML}Compartir por WhatsApp</a><button id="cy">Copiar resultado</button><button id="cx" class="p1">Seguir por el barrio</button></div>`);
+    $('waFinal').href = waEnlace(textoResultado());
+    $('cy').onclick = async () => { const s = textoResultado(); try { await navigator.clipboard.writeText(s); $('cy').textContent = 'Copiado'; } catch { $('cy').textContent = 'No se ha podido copiar'; } };
     $('cx').onclick = () => { cierra(); ok(); };
   });
 }
@@ -348,7 +355,7 @@ async function empieza() {
 $('bNueva').onclick = () => { if (!$('bCont').hidden) { carta('<h2>¿Empezar de cero?</h2><p>Se borrará la partida guardada, con sus trienios.</p><div class="fila"><button id="cx">Mejor no</button><button id="cy" class="p1">Empezar</button></div>'); $('cx').onclick = cierra; $('cy').onclick = () => { cierra(); empieza(); }; } else empieza(); };
 $('bCont').onclick = () => { audio(); entra(lee()); };
 function arranca(d) {
-  document.body.classList.add('solo'); $('ver').textContent = VERSION; pintaSon(); const g = lee(); if (g && g.f) { $('bCont').hidden = false; $('bNueva').classList.remove('p'); $('bNueva').textContent = 'Partida nueva'; }
+  document.body.classList.add('solo'); $('ver').textContent = VERSION; $('waPortada').href = waEnlace(textoJuego()); pintaSon(); const g = lee(); if (g && g.f) { $('bCont').hidden = false; $('bNueva').classList.remove('p'); $('bNueva').textContent = 'Partida nueva'; }
   if (d && d.f && d.escena) entra(d); carga('portada').then(() => { $('portada').classList.add('lista'); }); carga('casa', 'objetos'); requestAnimationFrame(cuadro);
   document.fonts?.load && Promise.all([document.fonts.load('20px "Bowlby One"'), document.fonts.load('700 20px Grandstander')]).catch(() => { });
 }

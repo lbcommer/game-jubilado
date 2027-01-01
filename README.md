@@ -15,6 +15,7 @@ Pensado para móvil, en vertical u horizontal. La partida se guarda en el navega
 | `historia.js` | Guion, objetos, logros y escenas |
 | `motor.js` | Motor, sonido y minijuegos |
 | `arte.js` | Carga y dibujo de imágenes |
+| `compartir.jpg` | Imagen de la vista previa al compartir el enlace |
 | `datos.js`, `img/` | Generados por el taller (no editar a mano) |
 | `taller/` | Scripts de Blender que modelan y renderizan los gráficos |
 | `pruebas/` | Pruebas automáticas con Playwright |
